@@ -766,10 +766,14 @@ footer p {
 /* Learning Lab introduction */
 
 .lab-intro {
+    width: 100%;
     max-width: 760px;
-    margin: 24px auto 48px;
+    margin: 1.5rem auto 3rem;
+    padding: 0 1rem;
+    box-sizing: border-box;
+
     color: #6e6e73;
-    font-size: 15px;
+    font-size: 1rem;
     line-height: 1.8;
     text-align: center;
 }
