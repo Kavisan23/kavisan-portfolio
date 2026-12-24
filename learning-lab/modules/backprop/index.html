@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Digital Playground – Backpropagation Explorer</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+    <link rel="stylesheet" href="../../navigation.css">
+    <script src="../../navigation.js" defer></script>
+</head>
+
+<body>
+    <main class="playground">
+
+        <header class="page-header">
+            <p>Digital Playground / Kapitel 07</p>
+            <h1>Backpropagation Explorer</h1>
+            <p>
+                Entdecke, wie Gradienten rückwärts durch
+                ein neuronales Netzwerk fliessen und
+                die Gewichte beeinflussen.
+            </p>
+        </header>
+
+        <!-- Network Visualizer -->
+        <section class="network-section">
+            <h2>Neural Network</h2>
+
+            <p class="concept-description">
+                Beim Forward Pass werden Eingaben zu einer
+                Vorhersage verarbeitet. Beim Backward Pass
+                berechnen wir mithilfe der Kettenregel,
+                wie jedes Gewicht den Loss beeinflusst.
+            </p>
+
+            <div id="network-diagram">
+                <svg
+                    id="network-svg"
+                    viewBox="0 0 700 360"
+                    role="img"
+                    aria-label="Neuronales Netzwerk mit zwei Eingaben, zwei Hidden-Neuronen und einem Ausgabeneuron"
+                >
+                    <!-- Input Layer → Hidden Layer -->
+                    <g class="connections input-connections">
+                        <line data-weight="h-0-0" x1="140" y1="110" x2="350" y2="110"/>
+                        <line data-weight="h-1-0" x1="140" y1="110" x2="350" y2="250"/>
+                        <line data-weight="h-0-1" x1="140" y1="250" x2="350" y2="110"/>
+                        <line data-weight="h-1-1" x1="140" y1="250" x2="350" y2="250"/>
+                    </g>
+
+                    <!-- Hidden Layer → Output Layer -->
+                    <g class="connections output-connections">
+                        <line data-weight="o-0" x1="350" y1="110" x2="570" y2="180"/>
+                        <line data-weight="o-1" x1="350" y1="250" x2="570" y2="180"/>
+                    </g>
+
+                    <!-- Input Layer -->
+                    <g class="input-nodes">
+                        <circle cx="120" cy="110" r="38"/>
+                        <circle cx="120" cy="250" r="38"/>
+
+                        <text x="120" y="117">x₁</text>
+                        <text x="120" y="257">x₂</text>
+                    </g>
+
+                    <!-- Hidden Layer -->
+                    <g class="hidden-nodes">
+                        <circle cx="350" cy="110" r="42"/>
+                        <circle cx="350" cy="250" r="42"/>
+
+                        <text x="350" y="117">h₁</text>
+                        <text x="350" y="257">h₂</text>
+                    </g>
+
+                    <!-- Output Layer -->
+                    <g class="output-nodes">
+                        <circle cx="590" cy="180" r="42"/>
+                        <text x="590" y="187">ŷ</text>
+                    </g>
+
+                    <!-- Labels -->
+                    <g class="layer-labels">
+                        <text x="120" y="335">Input Layer</text>
+                        <text x="350" y="335">Hidden Layer</text>
+                        <text x="590" y="335">Output Layer</text>
+                    </g>
+                </svg>
+            </div>
+        </section>
+
+        <!-- Forward and Backward Pass -->
+        <section class="pass-section">
+            <h2>Forward & Backward Pass</h2>
+
+            <p class="concept-description">
+                Verfolge die Berechnungen zuerst vorwärts
+                und anschliessend die Gradienten rückwärts
+                durch das Netzwerk.
+            </p>
+
+            <div class="pass-grid">
+                <div class="pass-card">
+                    <span class="step-label">01 / Forward Pass</span>
+                    <h3>Vorhersage berechnen</h3>
+
+                    <div id="forward-results">
+                        <!-- Folgt in JavaScript -->
+                    </div>
+                </div>
+
+                <div class="pass-card">
+                    <span class="step-label">02 / Backward Pass</span>
+                    <h3>Gradienten berechnen</h3>
+
+                    <div id="backward-results">
+                        <!-- Folgt bei der Backpropagation -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gradient Inspector -->
+        <section class="inspector-section">
+            <h2>Gradient Inspector</h2>
+
+            <p class="concept-description">
+                Wähle eine Verbindung im Netzwerk und
+                untersuche ihren Beitrag zum Gradienten.
+            </p>
+
+            <div id="gradient-inspector">
+                <!-- Interaktive Gewichtsinspektion folgt -->
+            </div>
+        </section>
+
+        <!-- Calculation Breakdown -->
+        <section class="calculation-section">
+            <h2>Calculation Breakdown</h2>
+
+            <div id="calculation-steps">
+                <!-- Kettenregel wird später dargestellt -->
+            </div>
+        </section>
+
+    </main>
+</body>
+</html>

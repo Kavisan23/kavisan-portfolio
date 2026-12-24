@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Digital Playground – Activation Functions</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+    <link rel="stylesheet" href="../../navigation.css">
+    <script src="../../navigation.js" defer></script>
+</head>
+
+<body>
+    <main class="playground">
+
+        <header class="page-header">
+            <p>Digital Playground / Kapitel 02</p>
+            <h1>Activation Function Explorer</h1>
+            <p>
+                Entdecke, wie Aktivierungsfunktionen Eingaben
+                verändern und den Gradientenfluss beeinflussen.
+            </p>
+        </header>
+
+        <section class="explorer">
+            <h2>Activation Functions</h2>
+                <p class="concept-description">
+                    Eine Aktivierungsfunktion verarbeitet die gewichtete Summe
+                    eines Neurons und bestimmt dessen Ausgabe.
+                    Nichtlineare Aktivierungsfunktionen ermöglichen es
+                    neuronalen Netzen, komplexere Zusammenhänge zu lernen.
+                </p>
+            <div class="function-selector">
+                <label for="activation-select">
+                    Aktivierungsfunktion
+                </label>
+
+                <select id="activation-select">
+                    <option value="linear">Linear</option>
+                    <option value="relu" selected>ReLU</option>
+                    <option value="sigmoid">Sigmoid</option>
+                    <option value="tanh">Tanh</option>
+                </select>
+            </div>
+            <div class="function-info">
+                <h3 id="function-name">ReLU</h3>
+                <p id="function-description">
+                    Negative Eingaben werden auf null gesetzt.
+                    Positive Eingaben bleiben unverändert.
+                </p>
+            </div>
+            <div id="function-chart">
+                <svg
+                    id="activation-chart"
+                    viewBox="0 0 600 320"
+                    role="img"
+                    aria-label="Diagramm der gewählten Aktivierungsfunktion"
+                >
+                    <!-- Koordinatenachsen -->
+                    <line
+                        x1="50" y1="160"
+                        x2="550" y2="160"
+                        class="chart-axis"
+                    />
+
+                    <line
+                        x1="300" y1="30"
+                        x2="300" y2="290"
+                        class="chart-axis"
+                    />
+
+                    <!-- Achsenbeschriftungen -->
+                    <g class="axis-labels">
+                        <!-- X-Achse -->
+                        <text x="50" y="185">−5</text>
+                        <text x="150" y="185">−3</text>
+                        <text x="250" y="185">−1</text>
+                        <text x="300" y="185">0</text>
+                        <text x="350" y="185">1</text>
+                        <text x="450" y="185">3</text>
+                        <text x="550" y="185">5</text>
+
+                        <!-- Y-Achse -->
+                        <text x="280" y="69">4</text>
+                        <text x="280" y="117">2</text>
+                        <text x="280" y="165">0</text>
+                        <text x="280" y="213">−2</text>
+                        <text x="280" y="261">−4</text>
+
+                        <!-- Achsennamen -->
+                        <text x="565" y="165">z</text>
+                    </g>
+
+                    <!-- Funktionskurve -->
+                    <path
+                        id="function-path"
+                        class="function-path"
+                        d=""
+                    />
+
+                    <path
+                        id="derivative-path"
+                        class="derivative-path"
+                        d=""
+                    />
+
+                    <!-- Markierter Eingabewert -->
+                    <circle
+                        id="active-point"
+                        cx="300" cy="250" r="7"
+                        class="active-point"
+                    />
+                </svg>
+            </div>
+            <div class="chart-legend">
+                <span>
+                    <i class="legend-line activation-line"></i>
+                    Aktivierung f(z)
+                </span>
+
+                <span>
+                    <i class="legend-line derivative-line"></i>
+                    Ableitung f′(z)
+                </span>
+            </div>
+        </section>
+
+        <section class="parameters">
+            <h2>Input Parameters</h2>
+
+            <div class="parameter">
+                <label for="z-slider">Eingabewert z</label>
+
+                <input
+                    type="range"
+                    id="z-slider"
+                    min="-5"
+                    max="5"
+                    step="0.1"
+                    value="-1"
+                >
+
+                <input
+                    type="number"
+                    id="z-input"
+                    value="-1"
+                    step="any"
+                    aria-label="Eingabewert z"
+                >
+            </div>
+        </section>
+
+        <section class="results">
+            <h2>Calculation Breakdown</h2>
+
+            <div class="result-grid">
+                <div class="result-item">
+                    <p>Funktionswert</p>
+                    <strong id="function-value">–</strong>
+                </div>
+
+                <div class="result-item">
+                    <p>Ableitung</p>
+                    <strong id="derivative-value">–</strong>
+                </div>
+            </div>
+
+            <div id="formula-display">
+                <!-- Hier erscheint später die Formel. -->
+            </div>
+        </section>
+
+    </main>
+</body>
+</html>

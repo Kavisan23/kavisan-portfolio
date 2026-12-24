@@ -153,11 +153,10 @@ a:hover {
 /* SECTION */
 
 section {
-    padding: 4vh;
-    height: 96vh;
+    padding: 4rem 0;
+    height: auto;
     margin: 0 10rem;
     box-sizing: border-box;
-    min-height: fit-content;
 }
 
 .section-container {
@@ -165,13 +164,17 @@ section {
 }
 
 /* PROFILE SECTION */
-
 #profile {
     display: flex;
     justify-content: center;
+    align-items: center;
     gap: 5rem;
-    height: 80vh;
-    transform: translateY(-4rem);
+    height: auto;
+    min-height: 0;
+    margin-bottom: 2rem;
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+    transform: none;
 }
 
 .section__pic-container {
@@ -334,7 +337,7 @@ section {
 
 .section-container {
     gap: 4rem;
-    height: 80%;
+    height: auto;
 }
 
 .section__pic-container {
@@ -758,4 +761,15 @@ footer p {
 
 .privacy-link:hover {
     text-decoration: underline;
+}
+
+/* Learning Lab introduction */
+
+.lab-intro {
+    max-width: 760px;
+    margin: 24px auto 48px;
+    color: #6e6e73;
+    font-size: 15px;
+    line-height: 1.8;
+    text-align: center;
 }

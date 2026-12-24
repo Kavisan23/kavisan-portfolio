@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Digital Playground – Network Visualizer</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+    <link rel="stylesheet" href="../../navigation.css">
+    <script src="../../navigation.js" defer></script>
+</head>
+
+<body>
+    <main class="playground">
+
+        <header class="page-header">
+            <p>Digital Playground / Kapitel 04</p>
+            <h1>Network Visualizer</h1>
+            <p>
+                Entdecke, wie mehrere Schichten zusammenarbeiten
+                und ein neuronales Netzwerk eine Vorhersage berechnet.
+            </p>
+        </header>
+
+        <!-- Netzwerkdiagramm -->
+        <section class="network-section">
+            <h2>Neural Network</h2>
+
+            <p class="concept-description">
+                Ein neuronales Netzwerk verarbeitet Informationen
+                schichtweise. Jede Schicht verwendet die Ausgaben
+                der vorherigen Schicht als Eingaben.
+            </p>
+
+            <div id="network-diagram">
+                <svg
+                    id="network-svg"
+                    viewBox="0 0 700 390"
+                    role="img"
+                    aria-label="Neuronales Netzwerk mit zwei Eingaben, drei Hidden-Neuronen und einem Ausgabeneuron"
+                >
+                    <!-- Verbindungen: Input zur Hidden Layer -->
+                    <g class="network-connections input-hidden-connections">
+                        <line data-hidden="0" x1="140" y1="110" x2="350" y2="65"/>
+                        <line data-hidden="1" x1="140" y1="110" x2="350" y2="180"/>
+                        <line data-hidden="2" x1="140" y1="110" x2="350" y2="295"/>
+
+                        <line data-hidden="0" x1="140" y1="250" x2="350" y2="65"/>
+                        <line data-hidden="1" x1="140" y1="250" x2="350" y2="180"/>
+                        <line data-hidden="2" x1="140" y1="250" x2="350" y2="295"/>
+                    </g>
+
+                    <!-- Verbindungen: Hidden zur Output Layer -->
+                    <g class="network-connections">
+                        <line data-hidden="0" x1="350" y1="65" x2="570" y2="180"/>
+                        <line data-hidden="1" x1="350" y1="180" x2="570" y2="180"/>
+                        <line data-hidden="2" x1="350" y1="295" x2="570" y2="180"/>
+                    </g>
+
+                    <!-- Input Layer -->
+                    <g class="input-nodes">
+                        <circle cx="120" cy="110" r="38"/>
+                        <circle cx="120" cy="250" r="38"/>
+
+                        <text x="120" y="103">x₁</text>
+                        <text id="input-value-0"
+                            x="120" y="125"
+                            class="node-value">2.00</text>
+
+                        <text x="120" y="243">x₂</text>
+                        <text id="input-value-1"
+                            x="120" y="265"
+                            class="node-value">3.00</text>
+                    </g>
+
+                    <!-- Hidden Layer -->
+                    <g class="hidden-nodes">
+                        <circle id="hidden-node-0" cx="350" cy="65" r="38"/>
+                        <circle id="hidden-node-1" cx="350" cy="180" r="38"/>
+                        <circle id="hidden-node-2" cx="350" cy="295" r="38"/>
+
+                        <text x="350" y="58">h₁</text>
+                        <text id="hidden-value-0" x="350" y="80" class="node-value">0.00</text>
+
+                        <text x="350" y="173">h₂</text>
+                        <text id="hidden-value-1" x="350" y="195" class="node-value">0.00</text>
+
+                        <text x="350" y="288">h₃</text>
+                        <text id="hidden-value-2" x="350" y="310" class="node-value">0.00</text>
+                    </g>
+
+                    <!-- Output Layer -->
+                    <g class="output-nodes">
+                        <circle cx="590" cy="180" r="42"/>
+                        <text x="590" y="173">ŷ</text>
+                        <text id="output-value"
+                            x="590" y="195"
+                            class="node-value">0.6900</text>
+                    </g>
+
+                    <!-- Layer labels -->
+                    <g class="layer-labels">
+                        <text x="120" y="375">Input Layer</text>
+                        <text x="350" y="375">Hidden Layer</text>
+                        <text x="590" y="375">Output Layer</text>
+                    </g>
+                </svg>
+            </div>
+            <div id="neuron-details" aria-live="polite">
+                <!-- Berechnung des ausgewählten Hidden-Neurons -->
+            </div>
+        </section>
+
+        <!-- Eingabewerte -->
+        <section class="parameters-section">
+            <h2>Input Parameters</h2>
+
+            <div class="parameter-grid">
+                <div class="parameter">
+                    <label for="input-x1">Input x₁</label>
+                    <input
+                        type="number"
+                        id="input-x1"
+                        value="2"
+                        step="any"
+                    >
+                </div>
+
+                <div class="parameter">
+                    <label for="input-x2">Input x₂</label>
+                    <input
+                        type="number"
+                        id="input-x2"
+                        value="3"
+                        step="any"
+                    >
+                </div>
+            </div>
+        </section>
+
+        <!-- Advanced Parameters -->
+        <section class="advanced-section">
+            <details id="advanced-parameters">
+                <summary>Advanced Parameters – Weights & Biases</summary>
+
+                <p class="concept-description">
+                    Verändere die 13 trainierbaren Parameter des Netzwerks.
+                    Beobachte, wie sich die Hidden-Aktivierungen und
+                    die endgültige Vorhersage verändern.
+                </p>
+
+                <div class="advanced-grid">
+                    <div class="parameter-group">
+                        <h3>Hidden Layer – Weights W¹</h3>
+                        <div id="hidden-weight-controls"></div>
+                    </div>
+
+                    <div class="parameter-group">
+                        <h3>Hidden Layer – Bias b¹</h3>
+                        <div id="hidden-bias-controls"></div>
+                    </div>
+
+                    <div class="parameter-group">
+                        <h3>Output Layer – Weights W²</h3>
+                        <div id="output-weight-controls"></div>
+                    </div>
+
+                    <div class="parameter-group">
+                        <h3>Output Layer – Bias b²</h3>
+                        <div id="output-bias-controls"></div>
+                    </div>
+                </div>
+
+                <button type="button" id="reset-parameters">
+                    Werte zurücksetzen
+                </button>
+            </details>
+        </section>
+
+        <!-- Forward Pass -->
+        <section class="forward-section">
+            <h2>Forward Pass Explorer</h2>
+
+            <p class="concept-description">
+                Untersuche, wie Eingaben durch die Hidden Layer,
+                die Aktivierungsfunktion und die Output Layer
+                verarbeitet werden.
+            </p>
+
+            <div id="forward-steps">
+                <!-- Berechnungsschritte folgen -->
+            </div>
+        </section>
+
+        <!-- Ergebnis -->
+        <section class="output-section">
+            <h2>Network Output</h2>
+
+            <div class="output-result">
+                <p>Vorhersage ŷ</p>
+                <strong id="prediction-value">–</strong>
+            </div>
+        </section>
+
+    </main>
+</body>
+</html>
