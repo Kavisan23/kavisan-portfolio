@@ -4,8 +4,9 @@
 
 @media screen and (max-width: 1400px) {
   #profile {
-    height: 83vh;
-    margin-bottom: 6rem;
+    min-height: 0;
+    height: auto;
+    margin-bottom: 2rem;
   }
 
   .about-containers {

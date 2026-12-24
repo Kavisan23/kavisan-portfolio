@@ -1,0 +1,286 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Playground – Training Explorer</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+    <link rel="stylesheet" href="../../navigation.css">
+    <script src="../../navigation.js" defer></script>
+</head>
+<body>
+    <main class="playground">
+        <header class="page-header">
+            <p>Digital Playground / Kapitel 08</p>
+            <h1>Training Explorer</h1>
+            <p>
+                Beobachte, wie ein neuronales Netzwerk durch
+                Backpropagation seine Gewichte optimiert und lernt.
+            </p>
+        </header>
+
+        <section class="panel">
+            <h2>Neural Network Architecture</h2>
+            <p class="description">
+                Verändere die Eingaben und beobachte die Aktivierungen.
+                Klicke auf Neuronen oder Verbindungen, um sie zu untersuchen.
+                Die Gradienten werden über alle 120 Trainingsbeispiele gemittelt.
+            </p>
+
+            <div class="architecture-grid">
+                <div class="info-box">
+                    <span>Architektur</span>
+                    <strong>2 → 4 → 1</strong>
+                </div>
+                <div class="info-box">
+                    <span>Hidden Layer</span>
+                    <strong>He Normal + ReLU</strong>
+                </div>
+                <div class="info-box">
+                    <span>Output Layer</span>
+                    <strong>Linear</strong>
+                </div>
+                <div class="info-box">
+                    <span>Trainierbare Parameter</span>
+                    <strong>17</strong>
+                </div>
+            </div>
+
+            <div class="network-workspace">
+                <h3>Interactive Neural Network</h3>
+                <p class="description">
+                    Klicke auf eine Verbindung, ein Neuron oder wähle
+                    einen Parameter aus. Die angezeigten Werte
+                    aktualisieren sich während des Trainings.
+                </p>
+
+                <div class="network-input-controls">
+                    <div class="parameter">
+                        <label for="inspect-x1">Input x₁</label>
+                        <input
+                            type="number"
+                            id="inspect-x1"
+                            value="0.5"
+                            step="any"
+                        >
+                    </div>
+
+                    <div class="parameter">
+                        <label for="inspect-x2">Input x₂</label>
+                        <input
+                            type="number"
+                            id="inspect-x2"
+                            value="-0.5"
+                            step="any"
+                        >
+                    </div>
+                </div>
+
+                <div id="network-diagram">
+                    <svg
+                        id="training-network-svg"
+                        viewBox="0 0 700 360"
+                        role="img"
+                        aria-label="Interaktives neuronales Netzwerk"
+                    ></svg>
+                </div>
+
+                <div class="inspector-controls">
+                    <label for="parameter-select">Untersuchen</label>
+                    <select id="parameter-select"></select>
+                </div>
+
+                <div id="parameter-inspector"></div>
+            </div>
+
+        </section>
+
+        <section class="panel">
+            <h2>Training Parameters</h2>
+            <p class="description">
+                Eine Epoche verarbeitet alle Trainingsbeispiele.
+                Die Gradienten werden gemittelt und anschliessend
+                werden die Gewichte aktualisiert.
+            </p>
+
+            <div class="parameter-grid">
+                <div class="parameter">
+                    <label for="learning-rate">Learning Rate η</label>
+                    <input
+                        type="number"
+                        id="learning-rate"
+                        value="0.05"
+                        min="0.0001"
+                        max="1"
+                        step="any"
+                    >
+                </div>
+                <div class="parameter">
+                    <label for="seed-value">Initialisierungs-Seed</label>
+                    <input
+                        type="number"
+                        id="seed-value"
+                        value="42"
+                        readonly
+                    >
+                </div>
+            </div>
+
+            <div class="training-actions">
+                <button id="step-button" class="primary">
+                    Eine Epoche
+                </button>
+                <button id="auto-button" class="primary">
+                    10 Epochen starten
+                </button>
+                <button id="reset-button">
+                    Werte zurücksetzen
+                </button>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>Training Progress</h2>
+
+            <div class="metrics-grid">
+                <div class="metric">
+                    <span>Epoche</span>
+                    <strong id="epoch-value">0</strong>
+                </div>
+                <div class="metric">
+                    <span>Training MSE</span>
+                    <strong id="train-loss">–</strong>
+                </div>
+                <div class="metric">
+                    <span>Validation MSE</span>
+                    <strong id="val-loss">–</strong>
+                </div>
+                <div class="metric">
+                    <span>Learning Rate</span>
+                    <strong id="lr-display">0.0500</strong>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>Loss Curve</h2>
+            <p class="description">
+                Vergleiche den Trainingsfehler mit dem Fehler
+                auf bisher nicht zum Training verwendeten Daten.
+            </p>
+
+            <div class="chart-container">
+                <svg
+                    id="loss-svg"
+                    viewBox="0 0 700 350"
+                    role="img"
+                    aria-label="Training Loss und Validation Loss"
+                >
+                    <line
+                        x1="65" y1="30" x2="65" y2="285"
+                        class="chart-axis"
+                    />
+                    <line
+                        x1="65" y1="285" x2="660" y2="285"
+                        class="chart-axis"
+                    />
+
+                    <g id="chart-ticks"></g>
+
+                    <path id="train-curve" class="train-line"/>
+                    <path id="val-curve" class="val-line"/>
+
+                    <text x="350" y="332" class="axis-title">
+                        Epoche
+                    </text>
+                    <text x="34" y="19" class="axis-title">
+                        MSE
+                    </text>
+                </svg>
+            </div>
+
+            <div class="chart-legend">
+                <span><i class="legend-train"></i> Training</span>
+                <span><i class="legend-val"></i> Validation</span>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>Prediction Explorer</h2>
+            <p class="description">
+                Teste das aktuelle Netzwerk mit einem festen
+                Beispiel und vergleiche Vorhersage und Zielwert.
+            </p>
+
+            <div class="prediction-grid">
+                <div class="info-box">
+                    <span>Eingabe</span>
+                    <strong>x = [0.5, −0.5]</strong>
+                </div>
+                <div class="info-box">
+                    <span>Zielwert</span>
+                    <strong>−0.5000</strong>
+                </div>
+                <div class="info-box">
+                    <span>Vorhersage</span>
+                    <strong id="prediction-value">–</strong>
+                </div>
+                <div class="info-box">
+                    <span>Absoluter Fehler</span>
+                    <strong id="prediction-error">–</strong>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>Test Evaluation</h2>
+
+            <p class="description">
+                Untersuche die Generalisierung des trainierten
+                Netzwerks auf einem separaten Testdatensatz.
+                Diese Daten werden nicht zum Trainieren verwendet.
+            </p>
+
+            <div class="test-actions">
+                <button id="test-button">
+                    Testdatensatz auswerten
+                </button>
+
+                <button id="gradient-check-button">
+                    Gradienten überprüfen
+                </button>
+            </div>
+
+            <div class="test-results-grid">
+                <div class="info-box">
+                    <span>Test MSE</span>
+                    <strong id="test-loss">–</strong>
+                </div>
+
+                <div class="info-box">
+                    <span>Test MAE</span>
+                    <strong id="test-mae">–</strong>
+                </div>
+
+                <div class="info-box">
+                    <span>Gradient Check</span>
+                    <strong id="gradient-status">Nicht geprüft</strong>
+                </div>
+            </div>
+
+            <div id="gradient-check-details"></div>
+        </section>
+
+
+        <section class="panel">
+            <h2>Training Diagnostics</h2>
+            <div id="training-diagnostics" class="diagnostics">
+                Trainingsbereit.
+            </div>
+        </section>
+    </main>
+</body>
+</html>

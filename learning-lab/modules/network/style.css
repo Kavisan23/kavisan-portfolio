@@ -1,0 +1,508 @@
+
+/* =========================================
+   Digital Playground – Network Visualizer
+   ========================================= */
+
+:root {
+    --bg: #f5f5f7;
+    --surface: #ffffff;
+    --text: #1d1d1f;
+    --muted: #6e6e73;
+    --border: #e5e5e7;
+    --accent: #007aff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont,
+                 "Segoe UI", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+input {
+    font: inherit;
+}
+
+/* Main layout */
+
+.playground {
+    width: min(1000px, 92%);
+    margin: 0 auto;
+    padding: 72px 0 100px;
+}
+
+/* Header */
+
+.page-header {
+    text-align: center;
+    margin-bottom: 56px;
+}
+
+.page-header p:first-child {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.page-header h1 {
+    font-size: clamp(36px, 5vw, 58px);
+    font-weight: 650;
+    letter-spacing: -1.8px;
+    line-height: 1.12;
+    margin: 18px 0;
+}
+
+.page-header p:last-child {
+    color: var(--muted);
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+/* Sections */
+
+.network-section,
+.parameters-section,
+.forward-section,
+.output-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 32px;
+    margin-bottom: 20px;
+}
+
+h2 {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0 0 24px;
+}
+
+.concept-description {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.7;
+    margin: -8px 0 28px;
+    text-wrap: pretty;
+}
+
+/* Network diagram placeholder */
+
+#network-diagram {
+    min-height: 340px;
+    border-radius: 14px;
+    background: #f9f9fb;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Input parameters */
+
+.parameter-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.parameter {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.parameter label {
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.parameter input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #fafafa;
+    color: var(--text);
+}
+
+.parameter input:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+}
+
+/* Forward Pass */
+
+#forward-steps {
+    min-height: 160px;
+    padding: 24px;
+    border-radius: 14px;
+    background: #f5f5f7;
+}
+
+/* Network Output */
+
+.output-result {
+    padding: 28px;
+    border-radius: 14px;
+    background: #f5f5f7;
+    text-align: center;
+}
+
+.output-result p {
+    margin: 0 0 12px;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.output-result strong {
+    font-size: 40px;
+    font-weight: 600;
+    letter-spacing: -1px;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+    .playground {
+        padding: 40px 0 64px;
+    }
+
+    .page-header {
+        margin-bottom: 36px;
+    }
+
+    .page-header h1 {
+        letter-spacing: -1px;
+    }
+
+    .page-header p:last-child {
+        font-size: 16px;
+    }
+
+    .network-section,
+    .parameters-section,
+    .forward-section,
+    .output-section {
+        padding: 24px;
+        border-radius: 18px;
+    }
+
+    .parameter-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #network-diagram {
+        min-height: 260px;
+    }
+
+    .output-result strong {
+        font-size: 32px;
+    }
+}
+
+
+/* Neural Network SVG */
+
+#network-svg {
+    display: block;
+    width: 100%;
+    max-width: 850px;
+    height: auto;
+}
+
+.network-connections line {
+    stroke: #b7bdc7;
+    stroke-width: 2;
+}
+
+.input-nodes circle {
+    fill: #f5f5f7;
+    stroke: #d1d5db;
+    stroke-width: 2;
+}
+
+.hidden-nodes circle {
+    fill: #007aff;
+}
+
+.output-nodes circle {
+    fill: #1d1d1f;
+}
+
+.input-nodes text,
+.hidden-nodes text,
+.output-nodes text {
+    font-size: 22px;
+    font-family: inherit;
+    text-anchor: middle;
+}
+
+.input-nodes text {
+    fill: #1d1d1f;
+}
+
+.hidden-nodes text,
+.output-nodes text {
+    fill: white;
+}
+
+.layer-labels text {
+    fill: #6e6e73;
+    font-size: 14px;
+    text-anchor: middle;
+}
+
+
+/* Forward Pass Steps */
+
+#forward-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.forward-step {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.step-label {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.forward-step p {
+    margin: 0 0 12px;
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.forward-step strong {
+    font-size: 20px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* Activation state of hidden neurons */
+
+.hidden-nodes circle {
+    transition: fill 0.25s ease;
+}
+
+.hidden-nodes circle.inactive {
+    fill: #a1a1aa;
+}
+
+.hidden-nodes text.node-value {
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.input-nodes text.node-value,
+.output-nodes text.node-value {
+    font-size: 15px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+}
+
+.hidden-nodes circle {
+    cursor: pointer;
+}
+
+.hidden-nodes circle:hover {
+    stroke: #1d1d1f;
+    stroke-width: 3;
+}
+
+.hidden-nodes text {
+    pointer-events: none;
+}
+
+
+/* Hidden neuron detail view */
+
+#neuron-details:not(:empty) {
+    margin-top: 20px;
+    padding: 24px;
+    border-radius: 14px;
+    background: #f5f5f7;
+}
+
+#neuron-details h3 {
+    margin: 0 0 16px;
+    font-size: 16px;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 12px 0;
+    font-size: 14px;
+}
+
+.detail-row span {
+    color: var(--muted);
+}
+
+.detail-row strong {
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+.detail-row.result {
+    margin-top: 8px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+}
+
+.detail-row.result strong {
+    color: var(--accent);
+    font-size: 22px;
+}
+
+@media (max-width: 600px) {
+    .detail-row {
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .detail-row strong {
+        text-align: left;
+    }
+}
+
+/* Selected Hidden Neuron */
+
+.input-hidden-connections line {
+    transition: stroke 0.2s ease, stroke-width 0.2s ease;
+}
+
+.input-hidden-connections line.selected {
+    stroke: #007aff;
+    stroke-width: 3;
+}
+
+.hidden-nodes circle.selected {
+    stroke: #1d1d1f;
+    stroke-width: 4;
+}
+
+
+/* Advanced Parameters */
+
+.advanced-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 32px;
+    margin-bottom: 20px;
+}
+
+#advanced-parameters summary {
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+#advanced-parameters[open] summary {
+    margin-bottom: 24px;
+}
+
+.advanced-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.parameter-group {
+    background: #f5f5f7;
+    border-radius: 14px;
+    padding: 20px;
+}
+
+.parameter-group h3 {
+    margin: 0 0 16px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+#reset-parameters {
+    display: block;
+    margin: 24px 0 0 auto;
+    padding: 12px 18px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #fafafa;
+    color: var(--text);
+    font: inherit;
+    cursor: pointer;
+}
+
+#reset-parameters:hover {
+    background: #ebebed;
+}
+
+@media (max-width: 600px) {
+    .advanced-section {
+        padding: 24px;
+    }
+
+    .advanced-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* Advanced parameter fields */
+
+.advanced-parameter {
+    display: grid;
+    grid-template-columns: 85px minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.advanced-parameter:last-child {
+    margin-bottom: 0;
+}
+
+.advanced-parameter span {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.advanced-parameter input {
+    width: 100%;
+    min-width: 0;
+    padding: 10px 12px;
+    background: #ffffff;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    font-variant-numeric: tabular-nums;
+}
+
+.advanced-parameter input:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+}

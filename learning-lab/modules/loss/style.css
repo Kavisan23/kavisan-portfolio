@@ -1,0 +1,388 @@
+
+/* =========================================
+   Digital Playground – Loss Function Explorer
+   ========================================= */
+
+:root {
+    --bg: #f5f5f7;
+    --surface: #ffffff;
+    --text: #1d1d1f;
+    --muted: #6e6e73;
+    --border: #e5e5e7;
+    --accent: #007aff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+
+    font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Arial,
+        sans-serif;
+
+    -webkit-font-smoothing: antialiased;
+}
+
+input,
+select {
+    font: inherit;
+}
+
+/* =========================================
+   Main Layout
+   ========================================= */
+
+.playground {
+    width: min(1000px, 92%);
+    margin: 0 auto;
+    padding: 72px 0 100px;
+}
+
+/* =========================================
+   Header
+   ========================================= */
+
+.page-header {
+    text-align: center;
+    margin-bottom: 56px;
+}
+
+.page-header p:first-child {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.page-header h1 {
+    font-size: clamp(36px, 5vw, 58px);
+    font-weight: 650;
+    letter-spacing: -1.8px;
+    line-height: 1.12;
+    margin: 18px 0;
+}
+
+.page-header p:last-child {
+    color: var(--muted);
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+/* =========================================
+   Sections
+   ========================================= */
+
+.visualizer-section,
+.parameters-section,
+.selector-section,
+.calculation-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 32px;
+    margin-bottom: 20px;
+}
+
+h2 {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0 0 24px;
+}
+
+.concept-description {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.7;
+    margin: -8px 0 28px;
+    text-wrap: pretty;
+}
+
+/* =========================================
+   Loss Function Chart
+   ========================================= */
+
+#loss-chart {
+    min-height: 360px;
+    background: #f9f9fb;
+    border-radius: 14px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+#loss-svg {
+    display: block;
+    width: 100%;
+    max-width: 850px;
+    height: auto;
+}
+
+.chart-axis {
+    stroke: #b7bdc7;
+    stroke-width: 2;
+}
+
+.chart-label {
+    fill: var(--muted);
+    font-size: 16px;
+    font-family: inherit;
+    text-anchor: middle;
+}
+
+.axis-tick {
+    fill: #86868b;
+    font-size: 13px;
+    font-family: inherit;
+    text-anchor: middle;
+}
+
+#y-axis-ticks .axis-tick {
+    text-anchor: end;
+}
+
+/* Loss Curve */
+
+#loss-curve {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Current Prediction */
+
+#prediction-point {
+    fill: var(--accent);
+    stroke: #ffffff;
+    stroke-width: 3;
+    transition:
+        cx 0.15s ease,
+        cy 0.15s ease;
+}
+
+/* =========================================
+   Input Parameters
+   ========================================= */
+
+.parameter-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.parameter {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.parameter label {
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.parameter input {
+    width: 100%;
+    padding: 12px 14px;
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    background: #fafafa;
+    color: var(--text);
+
+    font-variant-numeric: tabular-nums;
+}
+
+.parameter input:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+}
+
+/* =========================================
+   Loss Function Selector
+   ========================================= */
+
+.selector-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.selector-row label {
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.selector-row select {
+    min-width: 210px;
+    padding: 12px 16px;
+
+    background: #fafafa;
+    color: var(--text);
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    cursor: pointer;
+}
+
+.selector-row select:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+}
+
+/* Loss Description */
+
+#loss-description:not(:empty) {
+    margin-top: 24px;
+    padding: 20px;
+
+    background: #f5f5f7;
+    border-radius: 12px;
+
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+#loss-description h3 {
+    margin: 0 0 10px;
+
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 600;
+}
+
+#loss-description p {
+    margin: 0;
+}
+
+#loss-description .loss-formula {
+    margin-bottom: 10px;
+    color: var(--text);
+    font-size: 17px;
+    font-weight: 500;
+}
+
+/* =========================================
+   Calculation Breakdown
+   ========================================= */
+
+#calculation-steps {
+    min-height: 150px;
+    padding: 24px;
+
+    background: #f5f5f7;
+    border-radius: 14px;
+}
+
+.calculation-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 20px;
+    padding: 14px 0;
+
+    font-size: 15px;
+}
+
+.calculation-row span {
+    color: var(--muted);
+}
+
+.calculation-row strong {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.calculation-row.result {
+    border-top: 1px solid var(--border);
+    margin-top: 12px;
+    padding-top: 24px;
+}
+
+.calculation-row.result span {
+    color: var(--text);
+    font-weight: 600;
+}
+
+.calculation-row.result strong {
+    color: var(--accent);
+    font-size: 26px;
+}
+
+/* =========================================
+   Responsive Design
+   ========================================= */
+
+@media (max-width: 600px) {
+
+    .playground {
+        padding: 40px 0 64px;
+    }
+
+    .page-header {
+        margin-bottom: 36px;
+    }
+
+    .page-header h1 {
+        letter-spacing: -1px;
+    }
+
+    .page-header p:last-child {
+        font-size: 16px;
+    }
+
+    .visualizer-section,
+    .parameters-section,
+    .selector-section,
+    .calculation-section {
+        padding: 24px;
+        border-radius: 18px;
+    }
+
+    .parameter-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .selector-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .selector-row select {
+        width: 100%;
+    }
+
+    #loss-chart {
+        min-height: 260px;
+    }
+
+    .calculation-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+    }
+
+    .calculation-row strong {
+        text-align: left;
+    }
+}

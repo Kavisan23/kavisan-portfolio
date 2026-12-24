@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Digital Playground – Gradient Descent Explorer</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+    <link rel="stylesheet" href="../../navigation.css">
+    <script src="../../navigation.js" defer></script>
+</head>
+
+<body>
+    <main class="playground">
+
+        <header class="page-header">
+            <p>Digital Playground / Kapitel 06</p>
+            <h1>Gradient Descent Explorer</h1>
+            <p>
+                Entdecke, wie ein Modell seine Parameter
+                schrittweise optimiert, um den Loss zu reduzieren.
+            </p>
+        </header>
+
+        <!-- Loss Landscape -->
+        <section class="visualizer-section">
+            <h2>Loss Landscape</h2>
+
+            <p class="concept-description">
+                Gradient Descent verwendet den Gradienten
+                einer Loss-Funktion, um die Parameter
+                in Richtung eines kleineren Fehlers zu verändern.
+            </p>
+
+            <div id="gradient-chart">
+                <svg
+                    id="gradient-svg"
+                    viewBox="0 0 700 390"
+                    role="img"
+                    aria-label="Loss Landscape für Gradient Descent"
+                >
+                    <!-- Loss-Kurve -->
+                    <path id="loss-curve"></path>
+
+                    <!-- Bisherige Optimierungsschritte -->
+                    <polyline id="training-path"></polyline>
+                    <g id="training-points"></g>
+
+                    <!-- Koordinatenachsen -->
+                    <line
+                        x1="70" y1="300"
+                        x2="650" y2="300"
+                        class="chart-axis"
+                    />
+
+                    <line
+                        x1="70" y1="40"
+                        x2="70" y2="300"
+                        class="chart-axis"
+                    />
+
+                    <!-- Achsenwerte -->
+                    <g id="x-axis-ticks"></g>
+                    <g id="y-axis-ticks"></g>
+
+                    <!-- Aktuelles Gewicht -->
+                    <circle
+                        id="weight-point"
+                        cx="0"
+                        cy="0"
+                        r="7"
+                    />
+
+                    <!-- Achsenbeschriftungen -->
+                    <text x="360" y="365" class="chart-label">
+                        Gewicht w
+                    </text>
+
+                    <text x="40" y="30" class="chart-label">
+                        Loss L
+                    </text>
+                </svg>
+            </div>
+        </section>
+
+        <!-- Parameters -->
+        <section class="parameters-section">
+            <h2>Training Parameters</h2>
+
+            <div class="parameter-grid">
+                <div class="parameter">
+                    <label for="weight-input">
+                        Gewicht w
+                    </label>
+                    <input
+                        type="number"
+                        id="weight-input"
+                        value="-2"
+                        step="any"
+                    >
+                </div>
+
+                <div class="parameter">
+                    <label for="learning-rate">
+                        Learning Rate η
+                    </label>
+                    <input
+                        type="number"
+                        id="learning-rate"
+                        value="0.1"
+                        min="0.001"
+                        max="2"
+                        step="0.01"
+                    >
+                </div>
+            </div>
+
+            <div class="training-actions">
+                <button id="step-button" type="button">
+                    Ein Lernschritt
+                </button>
+
+                <button id="auto-button" type="button">
+                    10 Schritte starten
+                </button>
+
+                <button
+                    id="reset-button"
+                    class="secondary-button"
+                    type="button"
+                >
+                    Werte zurücksetzen
+                </button>
+            </div>
+        </section>
+
+        <!-- Calculation Breakdown -->
+        <section class="calculation-section">
+            <h2>Gradient Descent – Calculation Breakdown</h2>
+
+            <div id="calculation-steps">
+                <!-- Gradientenberechnung folgt -->
+            </div>
+        </section>
+
+        <!-- Training Progress -->
+        <section class="progress-section">
+            <h2>Training Progress</h2>
+
+            <div class="metrics-grid">
+                <div class="metric">
+                    <span>Aktuelles Gewicht</span>
+                    <strong id="current-weight">–</strong>
+                </div>
+
+                <div class="metric">
+                    <span>Gradient</span>
+                    <strong id="current-gradient">–</strong>
+                </div>
+
+                <div class="metric">
+                    <span>Loss</span>
+                    <strong id="current-loss">–</strong>
+                </div>
+
+                <div class="metric">
+                    <span>Lernschritte</span>
+                    <strong id="step-count">0</strong>
+                </div>
+            </div>
+        </section>
+
+    </main>
+</body>
+</html>

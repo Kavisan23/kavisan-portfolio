@@ -1,0 +1,242 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Playground – Single Neuron</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+
+    <link rel="stylesheet" href="../../navigation.css">
+    <script src="../../navigation.js" defer></script>
+</head>
+
+<body>
+    <main class="playground">
+
+        <header class="page-header">
+            <p>Digital Playground / Kapitel 01</p>
+            <h1>Single Neuron Playground</h1>
+            <p>
+                Entdecke, wie ein künstliches Neuron funktioniert.
+                Verändere die Parameter und beobachte die Berechnung.
+            </p>
+        </header>
+
+        <!-- Neuron Visualizer -->
+        <section class="visualizer">
+            <h2>Neuron Visualizer</h2>
+
+            <div id="neuron-diagram">
+                <svg
+                    viewBox="0 0 600 300"
+                    role="img"
+                    aria-label="Künstliches Neuron mit zwei Eingaben, Gewichten, Bias und Ausgabe"
+                >
+                    <!-- Verbindungen -->
+                    <line
+                        id="connection-w1"
+                        x1="130" y1="75"
+                        x2="350" y2="150"
+                        class="connection"
+                    />
+
+                    <line
+                        id="connection-w2"
+                        x1="130" y1="225"
+                        x2="350" y2="150"
+                        class="connection"
+                    />
+
+                    <line
+                        x1="430" y1="150"
+                        x2="530" y2="150"
+                        class="connection"
+                    />
+
+                    <!-- Eingaben -->
+                    <circle
+                        cx="100" cy="75" r="40"
+                        class="input-node"
+                    />
+
+                    <circle
+                        cx="100" cy="225" r="40"
+                        class="input-node"
+                    />
+
+                    <!-- Neuron -->
+                    <circle
+                        cx="390" cy="150" r="55"
+                        class="neuron-node"
+                    />
+
+                    <!-- Ausgabe -->
+                    <circle
+                        cx="550" cy="150" r="38"
+                        class="output-node"
+                    />
+
+                    <!-- Zahlen -->
+                    <g class="node-values">
+                        <text id="svg-x1" x="100" y="82">2.0</text>
+                        <text id="svg-x2" x="100" y="232">3.0</text>
+
+                        <text
+                            id="svg-z"
+                            x="390" y="158"
+                            class="neuron-value"
+                        >0.30</text>
+
+                        <text
+                            id="svg-output"
+                            x="550" y="157"
+                            class="output-value"
+                        >0.30</text>
+                    </g>
+
+                    <!-- Beschriftungen -->
+                    <g class="connection-labels">
+                        <text id="svg-w1" x="250" y="70">
+                            w₁ = 0.5
+                        </text>
+
+                        <text id="svg-w2" x="250" y="240">
+                            w₂ = -0.3
+                        </text>
+
+                        <text id="svg-bias" x="390" y="230">
+                            b = 0.2
+                        </text>
+                    </g>
+                </svg>
+            </div>
+            <div class="connection-legend">
+                <span><i class="legend-dot positive"></i> Positiver Beitrag</span>
+                <span><i class="legend-dot negative"></i> Negativer Beitrag</span>
+                <span><i class="legend-dot neutral"></i> Kein Beitrag</span>
+            </div>
+        </section>
+
+        <!-- Parameter -->
+        <section class="parameters">
+            <div class="section-heading">
+                <h2>Parameters</h2>
+                <button id="reset-button" type="button">
+                    Werte zurücksetzen
+                </button>
+            </div>
+
+            <p class="section-description">
+                Bewege die Regler oder gib eigene Zahlen ein.
+                Die Zahleneingabe ist nicht auf den Reglerbereich begrenzt.
+            </p>
+
+            <div id="parameter-controls">
+
+                <div class="parameter">
+                    <label for="x1">Input x₁</label>
+                    <input
+                        type="range"
+                        id="x1"
+                        min="-5" max="5"
+                        step="0.1" value="2"
+                    >
+                    <input
+                        type="number"
+                        id="x1-value"
+                        value="2.0"
+                        step="any"
+                        aria-label="Wert für Input x1"
+                    >
+                </div>
+
+                <div class="parameter">
+                    <label for="x2">Input x₂</label>
+                    <input
+                        type="range"
+                        id="x2"
+                        min="-5" max="5"
+                        step="0.1" value="3"
+                    >
+                    <input
+                        type="number"
+                        id="x2-value"
+                        value="3.0"
+                        step="any"
+                        aria-label="Wert für Input x2"
+                    >
+                </div>
+
+                <div class="parameter">
+                    <label for="w1">Weight w₁</label>
+                    <input
+                        type="range"
+                        id="w1"
+                        min="-2" max="2"
+                        step="0.1" value="0.5"
+                    >
+                    <input
+                        type="number"
+                        id="w1-value"
+                        value="0.5"
+                        step="any"
+                        aria-label="Wert für Gewicht w1"
+                    >
+                </div>
+
+                <div class="parameter">
+                    <label for="w2">Weight w₂</label>
+                    <input
+                        type="range"
+                        id="w2"
+                        min="-2" max="2"
+                        step="0.1" value="-0.3"
+                    >
+                    <input
+                        type="number"
+                        id="w2-value"
+                        value="-0.3"
+                        step="any"
+                        aria-label="Wert für Gewicht w2"
+                    >
+                </div>
+
+                <div class="parameter">
+                    <label for="bias">Bias b</label>
+                    <input
+                        type="range"
+                        id="bias"
+                        min="-2" max="2"
+                        step="0.1" value="0.2"
+                    >
+                    <input
+                        type="number"
+                        id="bias-value"
+                        value="0.2"
+                        step="any"
+                        aria-label="Wert für Bias"
+                    >
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Berechnung -->
+        <section class="calculation">
+            <h2>Calculation Breakdown</h2>
+
+            <p class="formula">
+                z = w₁x₁ + w₂x₂ + b
+            </p>
+
+            <div id="calculation-steps" aria-live="polite">
+                <!-- Wird durch JavaScript berechnet -->
+            </div>
+        </section>
+
+    </main>
+</body>
+</html>
